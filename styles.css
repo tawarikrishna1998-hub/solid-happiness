@@ -1,0 +1,22 @@
+:root { font-family: Arial, sans-serif; color: #15371a; background: #f4fbf4; }
+body { margin: 0; padding: 1rem; }
+header { text-align: center; margin-bottom: 1rem; }
+.card { background: white; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.grid-2, .grid-3, .grid-4 { display: grid; gap: .75rem; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
+input, select, button { padding: .55rem; font-size: 1rem; border: 1px solid #b6ccb8; border-radius: 8px; }
+button { background: #1e8e3e; color: white; border: none; cursor: pointer; }
+button.secondary { background: #607d63; }
+table { width: 100%; border-collapse: collapse; margin-top: .75rem; }
+th, td { border: 1px solid #d9e8db; padding: .4rem; font-size: .9rem; }
+.warning { color: #8a1c1c; font-weight: 600; }
+.result { background: #eef8ef; border: 1px solid #cce3ce; padding: .7rem; border-radius: 8px; margin-top: .6rem; }
+.hidden { display: none; }
+body.farmer { font-size: 1.1rem; }
+body.farmer button { font-size: 1.1rem; padding: .7rem; }
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
