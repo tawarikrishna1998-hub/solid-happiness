@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriMix Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🌱 AgriMix Planner</h1>
+    <p>Fertilizer, fertigation, hydroponic and foliar mix planner (inorganic + organic)</p>
+  </header>
+
+  <main>
+    <section id="authSection" class="card">
+      <h2>Login / Register</h2>
+      <div class="grid-2">
+        <label>Username <input id="username" placeholder="enter username" /></label>
+        <label>Password <input id="password" type="password" placeholder="enter password" /></label>
+      </div>
+      <div class="row">
+        <button id="registerBtn">Register</button>
+        <button id="loginBtn">Login</button>
+        <span id="authStatus"></span>
+      </div>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <section class="card">
+        <h2>Mode</h2>
+        <div class="row">
+          <label><input type="radio" name="mode" value="farmer" checked /> Farmer Mode</label>
+          <label><input type="radio" name="mode" value="expert" /> Expert Mode</label>
+        </div>
+        <p id="modeHint">Farmer mode uses very simple words and large controls.</p>
+      </section>
+
+      <section class="card">
+        <h2>Field + Crop Input</h2>
+        <div class="grid-3">
+          <label>Acre <input id="acreInput" type="number" min="1" value="1" /></label>
+          <label>Crop
+            <select id="cropSelect"></select>
+          </label>
+          <label>Use case
+            <select id="applicationType">
+              <option value="foliar">Foliar Spray</option>
+              <option value="fertigation">Drip Fertigation</option>
+              <option value="hydroponic">Hydroponic</option>
+              <option value="soil">Soil Application</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-3">
+          <label>Spray Tank (L)
+            <select id="tankSize">
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="20" selected>20</option>
+            </select>
+          </label>
+          <label>Region
+            <input id="regionInput" placeholder="e.g., tropical, dry, coastal" />
+          </label>
+          <label>System
+            <select id="nutrientSystem">
+              <option value="inorganic">Inorganic / Chemical</option>
+              <option value="organic">Organic / Bio-stimulant</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </label>
+        </div>
+        <button id="recommendBtn">Suggest Mixture</button>
+        <div id="recommendation" class="result"></div>
+      </section>
+
+      <section class="card">
+        <h2>Chemical Mixing Screen</h2>
+        <div class="grid-4">
+          <label>Chemical
+            <select id="chemicalSelect"></select>
+          </label>
+          <label>Amount (g or ml)
+            <input id="amountInput" type="number" min="1" value="100" />
+          </label>
+          <label>Water (L)
+            <input id="waterInput" type="number" min="1" value="20" />
+          </label>
+          <label>Purity (%)
+            <input id="purityInput" type="number" min="98" max="100" value="99" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="addChemicalBtn">Add to Mix</button>
+          <button id="clearMixBtn" class="secondary">Clear Mix</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Chemical</th><th>Type</th><th>Amount</th><th>Water Soluble %</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="mixTable"></tbody>
+        </table>
+        <div id="compatibilityWarnings" class="warning"></div>
+      </section>
+
+      <section class="card">
+        <h2>Calculation Engine</h2>
+        <div class="grid-3">
+          <label>Target N (%) <input id="targetN" type="number" value="19" /></label>
+          <label>Target P (%) <input id="targetP" type="number" value="19" /></label>
+          <label>Target K (%) <input id="targetK" type="number" value="19" /></label>
+        </div>
+        <div class="row">
+          <button id="calculateMixBtn">Given Amounts → Calculate</button>
+          <button id="suggestTargetBtn">Given Target NPK → Suggest</button>
+        </div>
+        <div id="calcResult" class="result"></div>
+      </section>
+
+      <section class="card">
+        <h2>Agronomic Safety Engine</h2>
+        <div id="safetyResult" class="result"></div>
+      </section>
+
+      <section class="card">
+        <h2>Recipe Save / Load</h2>
+        <div class="row">
+          <input id="recipeName" placeholder="recipe name" />
+          <button id="saveRecipeBtn">Save Recipe</button>
+          <select id="recipeSelect"></select>
+          <button id="loadRecipeBtn">Load Recipe</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Complete Chemical Nutrient Database (120+)</h2>
+        <p>All chemicals are shown even when unused. Assumed lab/technical grade purity range 98–100%.</p>
+        <input id="searchChem" placeholder="search by name/category" />
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>NPK %</th><th>Micros</th><th>Solubility g/L</th><th>Spray max g/L</th><th>Purity</th></tr>
+          </thead>
+          <tbody id="dbTable"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <script src="chemicals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
